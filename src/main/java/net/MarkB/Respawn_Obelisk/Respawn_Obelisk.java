@@ -1,6 +1,10 @@
 package net.MarkB.Respawn_Obelisk;
 
 import com.mojang.logging.LogUtils;
+import net.MarkB.Respawn_Obelisk.Block.ModBlocks;
+import net.MarkB.Respawn_Obelisk.Item.ModCreativeModeTabs;
+import net.MarkB.Respawn_Obelisk.Item.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -16,16 +20,18 @@ import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(Respawn_Obelisk.MOD_ID)
-public class Respawn_Obelisk
-{
-    // Define mod id in a common place for everything to reference
+public class Respawn_Obelisk {
     public static final String MOD_ID = "respawn_obelisk";
-    // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public Respawn_Obelisk(FMLJavaModLoadingContext context)
-    {
+    public Respawn_Obelisk(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+
+        ModCreativeModeTabs.register(modEventBus);
+
+        ModBlocks.register(modEventBus);
+
+        ModItems.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
@@ -38,12 +44,13 @@ public class Respawn_Obelisk
     {
     }
 
-    // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event)
     {
+        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.TEST);
+         }
     }
 
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event)
     {

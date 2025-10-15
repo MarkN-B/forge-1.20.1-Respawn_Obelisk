@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "respawn_obelisk:block/respawn_anchor"
+  }
+}

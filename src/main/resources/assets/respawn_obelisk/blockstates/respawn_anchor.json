@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "respawn_obelisk:/respawn_anchor"
+    }
+  }
+}
